@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Logistics Group — B2B Freight & 3PL · Germany</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%231d2d3d'/%3E%3Cpath d='M38 8 H18 a8 8 0 0 0 0 16 h12 a8 8 0 0 1 0 16 H8' stroke='%2394bce3' stroke-width='4.5' fill='none'/%3E%3Crect x='34' y='4' width='8' height='8' fill='%23f2f2f3'/%3E%3Crect x='4' y='36' width='8' height='8' fill='%23f2f2f3'/%3E%3C/svg%3E">
+<style>
+:root {
+  --color-bg: #f2f2f3;
+  --color-text: #1d2d3d;
+  --color-accent-100: #e4edf5;
+  --color-accent-500: #5980a6;
+  --color-accent-700: #416180;
+  --color-accent-900: #1d2d3d;
+  --color-divider: #c8d6e2;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #1d2d3d;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: var(--color-text);
+}
+
+a { color: var(--color-accent-700); text-underline-offset: 3px; }
+a:hover { color: var(--color-accent-500); }
+
+h1, h2, h3, h4 { margin: 0; }
+p { margin: 0; }
+button { cursor: pointer; }
+input, select, textarea { font-family: inherit; }
+
+/* Blueprint corners */
+.blueprint {
+  position: relative;
+  border: 1px solid var(--color-divider);
+}
+.corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--color-accent-500);
+  border-style: solid;
+}
+.corner.tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.corner.tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+.corner.bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+.corner.br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+.btn-primary {
+  background: var(--color-accent-900);
+  color: var(--color-bg);
+  border-color: var(--color-accent-900);
+}
+.btn-primary:hover { background: #263c52; border-color: #263c52; }
+.btn-secondary {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-divider);
+}
+.btn-secondary:hover { background: var(--color-accent-100); }
+
+/* Form fields */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 65%, transparent);
+}
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-divider);
+  background: transparent;
+  font-size: 15px;
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.18s;
+  resize: vertical;
+}
+.input:focus { border-color: var(--color-accent-500); }
+textarea.input { min-height: 100px; }
+select.input { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23416180' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; }
+
+/* Animations */
+@keyframes slg-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes slg-dash { to { stroke-dashoffset: -1000; } }
+@keyframes slg-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes slg-wipe { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes slg-travel-13 { from { left: -4%; } to { left: 102%; } }
+@keyframes slg-travel-9 { from { left: -4%; } to { left: 102%; } }
+@keyframes slg-travel-19 { from { left: -4%; } to { left: 102%; } }
+@keyframes slg-travel-15 { from { left: -4%; } to { left: 102%; } }
+@keyframes slg-packet { 0% { transform: translateX(0); opacity: 0; } 12% { opacity: 1; } 60% { transform: translateX(calc(100% * 3)); opacity: 1; } 78%, 100% { transform: translateX(calc(100% * 3)); opacity: 0; } }
+@keyframes slg-hub { 0%, 100% { box-shadow: 0 0 0 0 rgba(89,128,166,0); } 22% { box-shadow: 0 0 0 6px rgba(89,128,166,0.22); } 55% { box-shadow: 0 0 0 0 rgba(89,128,166,0); } }
+@keyframes slg-arrive { 0%, 40% { border-color: var(--color-divider); background: transparent; } 55% { border-color: var(--color-accent-500); background: var(--color-accent-100); } 100% { border-color: var(--color-divider); background: transparent; } }
+@keyframes slg-pulse { 0% { r: 3; opacity: 1; } 70% { r: 13; opacity: 0; } 100% { r: 3; opacity: 0; } }
+@keyframes slg-ring { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.55); } 70% { box-shadow: 0 0 0 16px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+@keyframes slg-rise-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+.anim-rise { animation: slg-rise 0.9s ease-out both; }
+
+.mode-icon-0 { position: absolute; top: 0; left: -4%; animation: slg-travel-13 13s linear infinite 0s; }
+.mode-icon-1 { position: absolute; top: 0; left: -4%; animation: slg-travel-9 9s linear infinite 1.5s; }
+.mode-icon-2 { position: absolute; top: 0; left: -4%; animation: slg-travel-19 19s linear infinite 0.6s; }
+.mode-icon-3 { position: absolute; top: 0; left: -4%; animation: slg-travel-15 15s linear infinite 2.2s; }
+
+.packet-0 { position: absolute; top: -3px; left: 0; width: 16px; height: 8px; background: var(--color-accent-500); animation: slg-packet 2.6s cubic-bezier(.65,0,.35,1) infinite; }
+.packet-1 { position: absolute; top: -3px; left: 0; width: 14px; height: 8px; background: var(--color-accent-500); animation: slg-packet 2.6s cubic-bezier(.65,0,.35,1) infinite 0.55s; }
+.packet-2 { position: absolute; top: -3px; left: 0; width: 14px; height: 8px; background: var(--color-accent-500); animation: slg-packet 2.6s cubic-bezier(.65,0,.35,1) infinite 0.7s; }
+.packet-3 { position: absolute; top: -3px; left: 0; width: 14px; height: 8px; background: var(--color-accent-500); animation: slg-packet 2.6s cubic-bezier(.65,0,.35,1) infinite 0.85s; }
+.packet-4 { position: absolute; top: -3px; left: 0; width: 14px; height: 8px; background: var(--color-accent-500); animation: slg-packet 2.6s cubic-bezier(.65,0,.35,1) infinite 1s; }
+
+.hub-box { animation: slg-hub 2.6s ease-in-out infinite; }
+
+.arrive-0 { animation: slg-arrive 2.6s ease-out infinite 1.15s; }
+.arrive-1 { animation: slg-arrive 2.6s ease-out infinite 1.3s; }
+.arrive-2 { animation: slg-arrive 2.6s ease-out infinite 1.45s; }
+.arrive-3 { animation: slg-arrive 2.6s ease-out infinite 1.6s; }
+
+.ring-btn { animation: slg-ring 3.4s ease-out infinite; }
+
+.svc-row { transition: background 0.2s ease; }
+.svc-row:hover { background: var(--color-accent-100); }
+
+.nav-a { opacity: 0.82; transition: opacity 0.18s; }
+.nav-a:hover { opacity: 1; }
+
+.hover-wa { transition: background 0.18s, border-color 0.18s; }
+.hover-wa:hover { background: #1fb757 !important; border-color: #1fb757 !important; }
+
+.hover-ghost:hover { background: color-mix(in srgb, #f2f2f3 12%, transparent) !important; }
+
+.footer-a { color: inherit; text-decoration: none; transition: color 0.18s; }
+.footer-a:hover { color: #f2f2f3; }
+
+.wa-green { color: #25d366; text-decoration: none; transition: color 0.18s; }
+.wa-green:hover { color: #4ce286; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr !important; }
+  .net-grid { grid-template-columns: 1fr !important; }
+  .detail-grid { grid-template-columns: 1fr !important; }
+  .contact-grid { grid-template-columns: 1fr !important; }
+  .svc-row-grid { grid-template-columns: 60px 1fr !important; }
+  .svc-row-grid .svc-link { display: none; }
+  .svc-row-grid .svc-body { grid-column: 2 / -1; }
+  .dg-grid { grid-template-columns: 1fr 32px 1fr !important; }
+  .dg-right { display: none; }
+  .how-grid { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 640px) {
+  .modes-row { grid-template-columns: 1fr !important; }
+  .modes-row .modes-line { display: none; }
+  .hero-board { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+const EN = {
+  brandTag: "B2B freight & 3PL · Germany",
+  navFreight: "Freight", nav3pl: "3PL & warehousing", navTrade: "Import & export",
+  ctaWa: "WhatsApp", ctaWaLong: "Quote via WhatsApp", ctaForm: "Send an enquiry",
+  ctaNote: "Fastest route to a price: send us route, volume and dates on WhatsApp.",
+  heroKicker: "B2B logistics brokerage & 3PL solutions",
+  heroL1: "Your B2B logistics", heroL2: "& 3PL partner",
+  heroLead: "Flexible logistics solutions built around your business. Based in Germany, we coordinate transportation, freight, warehousing and distribution EU-wide through a reliable network of carriers and logistics partners.",
+  boardTitle: "Coordination board", boardNote: "Illustrative view of how we track the movements we coordinate on your behalf.",
+  ticker: ["Pallet freight","·","Part & full loads","·","Warehousing access","·","Distribution support","·","Import & export","·","Carrier sourcing","·","Dedicated solutions","·","Supply chain coordination","·"],
+  modesKicker: "Modes we coordinate",
+  modesNote: "All modes are arranged through our network of carriers, forwarders and logistics partners. Syed Logistics coordinates the movement; we do not operate our own vehicles, aircraft, vessels or warehouses.",
+  modes: [
+    { icon: "truck", label: "Road freight", note: "Pallets, part loads and full loads across the EU" },
+    { icon: "plane", label: "Air freight", note: "Time-critical consignments with forwarding partners" },
+    { icon: "ship", label: "Sea & container", note: "Import and export movements, port to door" },
+    { icon: "train", label: "Rail & intermodal", note: "Longer hauls combined with road collection and delivery" }
+  ],
+  netKicker: "One brief, many moving parts",
+  netTitle: "You brief us once. We hold the network together.",
+  netBody: "Every movement touches carriers, storage sites, documentation and delivery windows. We sit between them: sourcing, arranging and sequencing, and reporting back through one contact.",
+  netNote: "Services are provided through our logistics partners. We arrange and coordinate; we don't operate the assets.",
+  diagramAlt: "Your brief flows through Syed Logistics to carriers, warehousing, distribution and documentation partners",
+  dgBrief: "YOUR BRIEF", dgCarriers: "CARRIERS", dgWarehouse: "WAREHOUSING", dgDistribution: "DISTRIBUTION", dgDocs: "DOCUMENTATION",
+  svcKicker: "Services", svcTitle: "Flexible logistics solutions built around your business",
+  howKicker: "How we work", howTitle: "One point of contact, four steps",
+  whoKicker: "Who we work with",
+  steps: [
+    { no: "01", h: "Brief", p: "You tell us what moves, from where, how often and by when." },
+    { no: "02", h: "Source", p: "We match the requirement to carriers and partners in our network." },
+    { no: "03", h: "Arrange", p: "We confirm the plan, the price and the dates, and book the movement." },
+    { no: "04", h: "Report", p: "One contact keeps you updated through to delivery, and after it." }
+  ],
+  who: [
+    { h: "Manufacturers & wholesalers", p: "Regular pallet and full-load movements between production, storage and trade customers, coordinated to a schedule you can plan around." },
+    { h: "E-commerce brands", p: "Access to 3PL storage and handling through our partner sites, plus inbound container and pallet movements into stock." },
+    { h: "SMEs outsourcing logistics", p: "No logistics department needed. We take the brief and handle the arrangements, so a small team can move like a large one." }
+  ],
+  allServices: "All services", typical: "Typical requirements",
+  partnerNote: "Delivered through our network of carriers and logistics partners. Syed Logistics arranges and coordinates these services on your behalf.",
+  contactKicker: "Contact", contactTitle: "Request a quote",
+  contactLead: "Tell us what moves, from where and how often. WhatsApp is the quickest — or send the form and we'll come back with how we would arrange it.",
+  placeholderNote: "Bracketed entries are placeholders — send the real details and they'll be set.",
+  formTitle: "Or send an enquiry", fCompany: "Company", fCompanyPh: "Your company name",
+  fEmail: "Work email", fService: "What do you need?",
+  fServiceOpts: ["Freight & transportation","Third-party logistics (3PL)","Warehousing & storage","Distribution support","Import & export support","Something else"],
+  fDetail: "Route, volume and frequency", fDetailPh: "e.g. 8 pallets weekly, Hamburg to Rotterdam, ongoing",
+  fSend: "Send enquiry", formNote: "Demonstration form — connect it to your inbox or CRM before going live.",
+  sentTitle: "Enquiry received", sentBody: "Thank you. A coordinator will come back to you with options from our network.", sendAnother: "Send another",
+  closeTitle: "Simplify your logistics", closeBody: "One brief, one contact, one partner coordinating the movement of your goods across the EU.",
+  footerAbout: "B2B logistics brokerage & 3PL solutions, coordinating freight, storage and distribution through our network of logistics partners.",
+  footerOffice: "Office", footerContact: "Contact", germany: "Germany", hoursShort: "Mon–Fri, 08:00–18:00 CET",
+  footerLegal: "Services provided through our network of logistics partners",
+  contactRows: [
+    { label: "Office address", value: "Syed Logistics, [Street and number], [Postcode] [City], Germany" },
+    { label: "WhatsApp", value: "+49 [WhatsApp number] — send route, volume and dates for a fast reply" },
+    { label: "Telephone", value: "+49 [phone number]" },
+    { label: "Email", value: "[office@syedlogistics.de]" },
+    { label: "Office hours", value: "Monday to Friday, 08:00–18:00 CET. Cover arranged for live movements." },
+    { label: "Company details", value: "[Handelsregister / HRB number] · [VAT ID / USt-IdNr.]" }
+  ],
+  services: [
+    { no: "01", h: "Freight & transportation", p: "B2B road freight arranged through our carrier network — pallets, part loads and full commercial movements, planned around your delivery windows.", link: "Freight services →", key: "freight" },
+    { no: "02", h: "Third-party logistics (3PL)", p: "Outsource the operational load. We coordinate storage, handling and outbound movement through logistics partners, and report back to you as one supplier.", link: "3PL & warehousing →", key: "3pl" },
+    { no: "03", h: "Import & export support", p: "Goods moving in and out of the EU, coordinated with freight partners and the documentation each movement calls for.", link: "Import & export →", key: "trade" },
+    { no: "04", h: "Carrier sourcing", p: "We source and coordinate carriers suited to the lane, the load and the deadline, and hold the relationship — so you don't manage a list of hauliers.", link: "", key: "" },
+    { no: "05", h: "Distribution support", p: "Onward movement from storage to your customers, branches or sites, coordinated as one distribution programme rather than a series of one-off bookings.", link: "", key: "" },
+    { no: "06", h: "Dedicated & custom solutions", p: "Where volumes justify it we arrange dedicated capacity and standing arrangements, and coordinate the wider supply chain around them.", link: "", key: "" }
+  ],
+  details: {
+    freight: {
+      kicker: "Service · Freight & transportation", title: "Freight moved by arrangement",
+      lead: "Pallets, part loads and full commercial freight across Germany and the EU. We source the carrier, agree the terms and keep the movement on schedule — you keep one contact.",
+      typical: ["Single and multi-pallet consignments","Part loads and full loads","Scheduled recurring lanes","Time-sensitive commercial movements"],
+      blocks: [
+        { h: "Carrier sourcing", p: "We match the lane, the load and the deadline to carriers in our network, and hold the relationship on your behalf." },
+        { h: "Planned around you", p: "Collections and deliveries arranged around your production and receiving windows, not around a fixed timetable." },
+        { h: "One line of reporting", p: "Booking confirmations, updates and exceptions come from one coordinator rather than from each haulier." }
+      ]
+    },
+    "3pl": {
+      kicker: "Service · 3PL & warehousing", title: "Third-party logistics without the overhead",
+      lead: "Access to warehousing, storage and handling through our logistics partners, coordinated with the inbound and outbound movements around them.",
+      typical: ["Short-term overflow storage","Seasonal and peak holding","Ongoing 3PL arrangements","Handling and outbound distribution"],
+      blocks: [
+        { h: "Storage access", p: "We provide access to partner warehouse space suited to your goods, volumes and handling requirements." },
+        { h: "Inbound & outbound", p: "Container and pallet movements into stock, then onward distribution to customers, branches or sites." },
+        { h: "Single supplier", p: "You deal with us. We coordinate the sites, the carriers and the paperwork behind the arrangement." }
+      ]
+    },
+    trade: {
+      kicker: "Service · Import & export", title: "Support for goods crossing borders",
+      lead: "Import and export logistics support coordinated with freight partners — the movement, the handover points and the documentation each shipment calls for.",
+      typical: ["Inbound container movements","Export consignments from EU sites","Port-to-door coordination","Documentation support"],
+      blocks: [
+        { h: "Freight partners", p: "We arrange the movement with forwarding and carrier partners appropriate to the origin, destination and mode." },
+        { h: "Handover points", p: "Port, terminal and warehouse handovers sequenced so the goods keep moving instead of waiting." },
+        { h: "Documentation support", p: "We coordinate the paperwork the movement requires with the partners responsible for it." }
+      ]
+    }
+  },
+  lanes: [
+    { lane: "Hamburg → Rotterdam", detail: "12 pallets · part load · carrier confirmed" },
+    { lane: "Munich → Milan", detail: "Full load · dedicated capacity" },
+    { lane: "Duisburg → Lyon", detail: "6 pallets · collection booked" },
+    { lane: "Bremen → Warsaw", detail: "Container inbound · documentation checked" },
+    { lane: "Cologne → Antwerp", detail: "Storage release · outbound scheduled" }
+  ],
+  stages: ["Sourcing","Booked","In transit","Delivered"],
+  waMessage: "Hello Syed Logistics, I'd like a quote. Route: / Volume: / Frequency:"
+};
+
+const DE = {
+  brandTag: "B2B-Fracht & 3PL · Deutschland",
+  navFreight: "Transport", nav3pl: "3PL & Lagerung", navTrade: "Import & Export",
+  ctaWa: "WhatsApp", ctaWaLong: "Angebot per WhatsApp", ctaForm: "Anfrage senden",
+  ctaNote: "Am schnellsten zum Preis: Strecke, Volumen und Termine per WhatsApp senden.",
+  heroKicker: "B2B-Logistikvermittlung & 3PL-Lösungen",
+  heroL1: "Ihr Partner für", heroL2: "B2B-Logistik & 3PL",
+  heroLead: "Flexible Logistiklösungen, zugeschnitten auf Ihr Unternehmen. Mit Sitz in Deutschland koordinieren wir Transport, Fracht, Lagerung und Distribution EU-weit über ein verlässliches Netzwerk aus Frachtführern und Logistikpartnern.",
+  boardTitle: "Koordinationsübersicht", boardNote: "Beispielhafte Ansicht, wie wir die von uns koordinierten Transporte verfolgen.",
+  ticker: ["Palettenfracht","·","Teil- & Komplettladungen","·","Lagerzugang","·","Distribution","·","Import & Export","·","Frachtführersuche","·","Dedizierte Lösungen","·","Lieferkettenkoordination","·"],
+  modesKicker: "Verkehrsträger, die wir koordinieren",
+  modesNote: "Alle Verkehrsträger werden über unser Netzwerk aus Frachtführern, Speditionen und Logistikpartnern organisiert. Syed Logistics koordiniert den Transport; eigene Fahrzeuge, Flugzeuge, Schiffe oder Lager betreiben wir nicht.",
+  modes: [
+    { icon: "truck", label: "Straßenfracht", note: "Paletten, Teil- und Komplettladungen EU-weit" },
+    { icon: "plane", label: "Luftfracht", note: "Zeitkritische Sendungen mit Speditionspartnern" },
+    { icon: "ship", label: "See & Container", note: "Import- und Exporttransporte, Hafen bis Tür" },
+    { icon: "train", label: "Schiene & intermodal", note: "Lange Hauptläufe kombiniert mit Vor- und Nachlauf" }
+  ],
+  netKicker: "Eine Anfrage, viele bewegliche Teile",
+  netTitle: "Sie briefen einmal. Wir halten das Netzwerk zusammen.",
+  netBody: "Jeder Transport berührt Frachtführer, Lagerstandorte, Dokumente und Lieferfenster. Wir stehen dazwischen: wir beschaffen, beauftragen, takten – und berichten über einen Ansprechpartner.",
+  netNote: "Die Leistungen werden über unsere Logistikpartner erbracht. Wir vermitteln und koordinieren; wir betreiben die Assets nicht selbst.",
+  diagramAlt: "Ihre Anfrage läuft über Syed Logistics zu Frachtführern, Lager-, Distributions- und Dokumentationspartnern",
+  dgBrief: "IHRE ANFRAGE", dgCarriers: "FRACHTFÜHRER", dgWarehouse: "LAGERUNG", dgDistribution: "DISTRIBUTION", dgDocs: "DOKUMENTE",
+  svcKicker: "Leistungen", svcTitle: "Flexible Logistiklösungen rund um Ihr Geschäft",
+  howKicker: "So arbeiten wir", howTitle: "Ein Ansprechpartner, vier Schritte",
+  whoKicker: "Für wen wir arbeiten",
+  steps: [
+    { no: "01", h: "Briefing", p: "Sie sagen uns, was wohin transportiert wird, wie oft und bis wann." },
+    { no: "02", h: "Beschaffung", p: "Wir bringen die Anforderung mit Frachtführern und Partnern aus unserem Netzwerk zusammen." },
+    { no: "03", h: "Beauftragung", p: "Wir bestätigen Ablauf, Preis und Termine und beauftragen den Transport." },
+    { no: "04", h: "Rückmeldung", p: "Ein Ansprechpartner hält Sie bis zur Zustellung und darüber hinaus auf dem Laufenden." }
+  ],
+  who: [
+    { h: "Hersteller & Großhandel", p: "Regelmäßige Paletten- und Komplettladungen zwischen Produktion, Lager und Handelskunden – nach einem planbaren Fahrplan koordiniert." },
+    { h: "E-Commerce-Marken", p: "Zugang zu 3PL-Lagerung und Handling über unsere Partnerstandorte, dazu Container- und Palettenzuläufe in den Bestand." },
+    { h: "KMU mit Logistik-Outsourcing", p: "Keine eigene Logistikabteilung nötig. Wir nehmen das Briefing auf und organisieren – so bewegt sich ein kleines Team wie ein großes." }
+  ],
+  allServices: "Alle Leistungen", typical: "Typische Anforderungen",
+  partnerNote: "Erbracht über unser Netzwerk aus Frachtführern und Logistikpartnern. Syed Logistics vermittelt und koordiniert diese Leistungen in Ihrem Auftrag.",
+  contactKicker: "Kontakt", contactTitle: "Angebot anfragen",
+  contactLead: "Sagen Sie uns, was wohin transportiert wird und wie oft. Am schnellsten per WhatsApp – oder senden Sie das Formular, wir melden uns mit einem Vorschlag.",
+  placeholderNote: "Einträge in Klammern sind Platzhalter – schicken Sie die echten Daten, dann werden sie eingesetzt.",
+  formTitle: "Oder Anfrage senden", fCompany: "Unternehmen", fCompanyPh: "Name Ihres Unternehmens",
+  fEmail: "Geschäftliche E-Mail", fService: "Was benötigen Sie?",
+  fServiceOpts: ["Transport & Fracht","Third-Party-Logistik (3PL)","Lagerung & Storage","Distribution","Import & Export","Etwas anderes"],
+  fDetail: "Strecke, Volumen und Frequenz", fDetailPh: "z. B. 8 Paletten wöchentlich, Hamburg nach Rotterdam, laufend",
+  fSend: "Anfrage senden", formNote: "Demonstrationsformular — vor dem Livegang mit Postfach oder CRM verbinden.",
+  sentTitle: "Anfrage eingegangen", sentBody: "Vielen Dank. Ein Koordinator meldet sich mit Optionen aus unserem Netzwerk.", sendAnother: "Weitere senden",
+  closeTitle: "Logistik einfacher machen", closeBody: "Ein Briefing, ein Ansprechpartner, ein Partner, der den Warenfluss in der EU koordiniert.",
+  footerAbout: "B2B-Logistikvermittlung & 3PL-Lösungen: Fracht, Lagerung und Distribution, koordiniert über unser Netzwerk aus Logistikpartnern.",
+  footerOffice: "Büro", footerContact: "Kontakt", germany: "Deutschland", hoursShort: "Mo–Fr, 08:00–18:00 MEZ",
+  footerLegal: "Leistungen erbracht über unser Netzwerk aus Logistikpartnern",
+  contactRows: [
+    { label: "Anschrift", value: "Syed Logistics, [Straße und Hausnummer], [PLZ] [Ort], Deutschland" },
+    { label: "WhatsApp", value: "+49 [WhatsApp-Nummer] — Strecke, Volumen und Termine senden, wir antworten schnell" },
+    { label: "Telefon", value: "+49 [Telefonnummer]" },
+    { label: "E-Mail", value: "[office@syedlogistics.de]" },
+    { label: "Bürozeiten", value: "Montag bis Freitag, 08:00–18:00 MEZ. Für laufende Transporte ist Erreichbarkeit organisiert." },
+    { label: "Unternehmensangaben", value: "[Handelsregister / HRB-Nummer] · [USt-IdNr.]" }
+  ],
+  services: [
+    { no: "01", h: "Transport & Fracht", p: "B2B-Straßenfracht über unser Frachtführernetzwerk — Paletten, Teil- und Komplettladungen, geplant um Ihre Lieferfenster.", link: "Zu Transport →", key: "freight" },
+    { no: "02", h: "Third-Party-Logistik (3PL)", p: "Geben Sie den operativen Aufwand ab. Wir koordinieren Lagerung, Handling und Ausgang über Logistikpartner und berichten als ein Lieferant.", link: "Zu 3PL & Lagerung →", key: "3pl" },
+    { no: "03", h: "Import & Export", p: "Waren in die EU und aus der EU heraus, koordiniert mit Frachtpartnern und den jeweils erforderlichen Dokumenten.", link: "Zu Import & Export →", key: "trade" },
+    { no: "04", h: "Frachtführersuche", p: "Wir suchen und koordinieren Frachtführer passend zu Strecke, Ladung und Termin – und halten die Beziehung, damit Sie keine Unternehmerliste pflegen.", link: "", key: "" },
+    { no: "05", h: "Distribution", p: "Weiterleitung aus dem Lager zu Ihren Kunden, Filialen oder Standorten – als ein Distributionsprogramm statt vieler Einzelbuchungen.", link: "", key: "" },
+    { no: "06", h: "Dedizierte & individuelle Lösungen", p: "Wo die Mengen es rechtfertigen, organisieren wir feste Kapazitäten und dauerhafte Vereinbarungen und koordinieren die Lieferkette darum herum.", link: "", key: "" }
+  ],
+  details: {
+    freight: {
+      kicker: "Leistung · Transport & Fracht", title: "Fracht, professionell vermittelt",
+      lead: "Paletten, Teil- und Komplettladungen in Deutschland und der EU. Wir beschaffen den Frachtführer, vereinbaren die Konditionen und halten den Termin — Sie haben einen Ansprechpartner.",
+      typical: ["Einzel- und Mehrpalettensendungen","Teil- und Komplettladungen","Feste, wiederkehrende Relationen","Zeitkritische Transporte"],
+      blocks: [
+        { h: "Frachtführersuche", p: "Wir bringen Strecke, Ladung und Termin mit Frachtführern aus unserem Netzwerk zusammen und halten die Beziehung." },
+        { h: "Nach Ihrem Takt", p: "Abholungen und Zustellungen richten sich nach Ihren Produktions- und Wareneingangsfenstern, nicht nach einem starren Fahrplan." },
+        { h: "Eine Berichtslinie", p: "Bestätigungen, Statusmeldungen und Abweichungen kommen von einem Koordinator statt von jedem Unternehmer einzeln." }
+      ]
+    },
+    "3pl": {
+      kicker: "Leistung · 3PL & Lagerung", title: "Third-Party-Logistik ohne Fixkosten",
+      lead: "Zugang zu Lagerung, Storage und Handling über unsere Logistikpartner — koordiniert mit den Zu- und Abläufen darum herum.",
+      typical: ["Kurzfristige Überlauflagerung","Saison- und Peak-Bestände","Laufende 3PL-Vereinbarungen","Handling und Ausgangsdistribution"],
+      blocks: [
+        { h: "Lagerzugang", p: "Wir verschaffen Zugang zu Partnerlagerflächen, passend zu Ware, Menge und Handling-Anforderung." },
+        { h: "Zulauf & Ablauf", p: "Container- und Palettenzuläufe in den Bestand, danach Distribution zu Kunden, Filialen oder Standorten." },
+        { h: "Ein Lieferant", p: "Sie sprechen mit uns. Wir koordinieren Standorte, Frachtführer und Papiere im Hintergrund." }
+      ]
+    },
+    trade: {
+      kicker: "Leistung · Import & Export", title: "Unterstützung über Grenzen hinweg",
+      lead: "Import- und Exportlogistik, koordiniert mit Frachtpartnern — Transport, Übergabepunkte und die jeweils erforderlichen Dokumente.",
+      typical: ["Containerzuläufe","Exportsendungen aus EU-Standorten","Hafen-bis-Tür-Koordination","Dokumentenunterstützung"],
+      blocks: [
+        { h: "Frachtpartner", p: "Wir organisieren den Transport mit Speditions- und Frachtpartnern passend zu Ursprung, Ziel und Verkehrsträger." },
+        { h: "Übergabepunkte", p: "Hafen-, Terminal- und Lagerübergaben so getaktet, dass die Ware weiterläuft statt zu warten." },
+        { h: "Dokumente", p: "Wir koordinieren die erforderlichen Papiere mit den dafür verantwortlichen Partnern." }
+      ]
+    }
+  },
+  lanes: [
+    { lane: "Hamburg → Rotterdam", detail: "12 Paletten · Teilladung · Frachtführer bestätigt" },
+    { lane: "München → Mailand", detail: "Komplettladung · feste Kapazität" },
+    { lane: "Duisburg → Lyon", detail: "6 Paletten · Abholung gebucht" },
+    { lane: "Bremen → Warschau", detail: "Containerzulauf · Dokumente geprüft" },
+    { lane: "Köln → Antwerpen", detail: "Lagerfreigabe · Ausgang terminiert" }
+  ],
+  stages: ["In Beschaffung","Beauftragt","Unterwegs","Zugestellt"],
+  waMessage: "Hallo Syed Logistics, ich möchte ein Angebot. Strecke: / Volumen: / Frequenz:"
+};
+
+const WA_NUMBER = "49000000000";
+const ICON_SVG = {
+  truck: `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#94bce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin-top:2px"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>`,
+  plane: `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#94bce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin-top:2px"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
+  ship: `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#94bce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin-top:2px"><path d="M12 10.2V14"/><path d="M12 2v3"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.4 20A11.6 11.6 0 0 0 21 14l-8.2-3.6a2 2 0 0 0-1.6 0L3 14a11.6 11.6 0 0 0 2.8 7.8"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>`,
+  train: `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#94bce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin-top:2px"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/></svg>`
+};
+
+const WA_ICON_SM = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.2 8.2 0 1 1 8 19.4l-4.5 1.1z"/><path d="M9 8.3c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .6.5l.7 1.6c.1.3 0 .5-.1.7l-.4.5c-.2.2-.3.4-.1.7a7 7 0 0 0 3 2.7c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.7-.1l1.6.8c.3.1.4.3.4.5a1.9 1.9 0 0 1-1.3 1.7c-.6.2-1.4.2-3.6-.8a10 10 0 0 1-4.2-4.3c-.7-1.4-.6-2.6-.3-3.2z"/></svg>`;
+const WA_ICON_MD = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.2 8.2 0 1 1 8 19.4l-4.5 1.1z"/><path d="M9 8.3c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .6.5l.7 1.6c.1.3 0 .5-.1.7l-.4.5c-.2.2-.3.4-.1.7a7 7 0 0 0 3 2.7c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.7-.1l1.6.8c.3.1.4.3.4.5a1.9 1.9 0 0 1-1.3 1.7c-.6.2-1.4.2-3.6-.8a10 10 0 0 1-4.2-4.3c-.7-1.4-.6-2.6-.3-3.2z"/></svg>`;
+const WA_ICON_LG = `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.2 8.2 0 1 1 8 19.4l-4.5 1.1z"/><path d="M9 8.3c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .6.5l.7 1.6c.1.3 0 .5-.1.7l-.4.5c-.2.2-.3.4-.1.7a7 7 0 0 0 3 2.7c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.7-.1l1.6.8c.3.1.4.3.4.5a1.9 1.9 0 0 1-1.3 1.7c-.6.2-1.4.2-3.6-.8a10 10 0 0 1-4.2-4.3c-.7-1.4-.6-2.6-.3-3.2z"/></svg>`;
+
+const LOGO_SVG = `<svg viewBox="0 0 48 48" style="width:50px;height:50px;flex:none" fill="none" role="img" aria-label="Syed Logistics"><path d="M38 8 H18 a8 8 0 0 0 0 16 h12 a8 8 0 0 1 0 16 H8" stroke="#94bce3" stroke-width="4.5"/><rect x="34" y="4" width="8" height="8" fill="#f2f2f3"/><rect x="4" y="36" width="8" height="8" fill="#f2f2f3"/></svg>`;
+const LOGO_SM = `<svg viewBox="0 0 48 48" style="width:36px;height:36px;flex:none" fill="none" role="img" aria-label="Syed Logistics"><path d="M38 8 H18 a8 8 0 0 0 0 16 h12 a8 8 0 0 1 0 16 H8" stroke="#94bce3" stroke-width="5"/><rect x="34" y="4" width="8" height="8" fill="#f2f2f3"/><rect x="4" y="36" width="8" height="8" fill="#f2f2f3"/></svg>`;
+
+// State
+let state = { page: 'home', lang: 'en', sent: false, tick: 0 };
+
+function t() { return state.lang === 'de' ? DE : EN; }
+function waHref() { return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t().waMessage)}`; }
+
+function getClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2, '0');
+  const m = String(now.getMinutes()).padStart(2, '0');
+  return h + ':' + m + (state.lang === 'en' ? ' CET' : ' MEZ');
+}
+
+function getBoard() {
+  const data = t();
+  const bases = [22, 48, 70, 12, 88];
+  return data.lanes.map((r, i) => {
+    const p = (bases[i] + state.tick * 9 + i * 7) % 100;
+    const idx = Math.min(3, Math.floor(p / 26));
+    return {
+      lane: r.lane, detail: r.detail,
+      progress: Math.max(6, p) + '%',
+      status: data.stages[idx],
+      color: idx === 2 ? '#f2f2f3' : (idx === 3 ? '#b5d9fd' : '#94bce3')
+    };
+  });
+}
+
+function nav(page) {
+  state.page = page;
+  state.sent = false;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function waBtn(size, extra) {
+  const icon = size === 'sm' ? WA_ICON_SM : (size === 'md' ? WA_ICON_MD : WA_ICON_LG);
+  const pad = size === 'sm' ? '7px 14px' : (size === 'md' ? '11px 22px' : '12px 22px');
+  const fs = size === 'sm' ? '12px' : (size === 'md' ? '14px' : '14px');
+  return `<a href="${waHref()}" target="_blank" rel="noopener" class="hover-wa" style="display:inline-flex;align-items:center;gap:${size==='sm'?'9px':'11px'};text-decoration:none;font-family:var(--font-heading);font-weight:600;font-size:${fs};letter-spacing:.06em;text-transform:uppercase;padding:${pad};background:#25d366;color:#06301a;border:1px solid #25d366;${extra||''}">${icon}${t().ctaWaLong}</a>`;
+}
+
+function renderHeader() {
+  const en = state.lang === 'en';
+  return `
+  <header style="background:var(--color-accent-900);color:var(--color-bg);position:sticky;top:0;z-index:20">
+    <div style="max-width:1280px;margin:0 auto;padding:14px clamp(20px,5vw,64px);display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap">
+      <a href="#" data-nav="home" style="text-decoration:none;color:inherit;margin-right:auto;display:flex;align-items:center;gap:10px">
+        <svg viewBox="0 0 48 48" style="width:32px;height:32px;flex:none" fill="none" role="img" aria-label="Syed Logistics"><path d="M38 8 H18 a8 8 0 0 0 0 16 h12 a8 8 0 0 1 0 16 H8" stroke="#94bce3" stroke-width="4.5"/><rect x="34" y="4" width="8" height="8" fill="#f2f2f3"/><rect x="4" y="36" width="8" height="8" fill="#f2f2f3"/></svg>
+        <span style="line-height:1.1">
+          <span style="display:block;font-family:var(--font-heading);font-weight:600;font-size:18px;letter-spacing:.1em;text-transform:uppercase">Syed Logistics</span>
+          <span style="display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb,#f2f2f3 62%,transparent);margin-top:3px">${t().brandTag}</span>
+        </span>
+      </a>
+      <a href="#freight" data-nav="freight" class="nav-a" style="color:inherit;text-decoration:none;font-size:13px;white-space:nowrap">${t().navFreight}</a>
+      <a href="#3pl" data-nav="3pl" class="nav-a" style="color:inherit;text-decoration:none;font-size:13px;white-space:nowrap">${t().nav3pl}</a>
+      <a href="#trade" data-nav="trade" class="nav-a" style="color:inherit;text-decoration:none;font-size:13px;white-space:nowrap">${t().navTrade}</a>
+      <span style="display:flex;align-items:center;border:1px solid color-mix(in srgb,#f2f2f3 38%,transparent);font-family:var(--font-heading);font-weight:600;font-size:11px;letter-spacing:.12em">
+        <button type="button" id="btn-en" style="border:0;cursor:pointer;padding:5px 9px;font:inherit;background:${en?'#f2f2f3':'transparent'};color:${en?'#1d2d3d':'#f2f2f3'}">EN</button>
+        <button type="button" id="btn-de" style="border:0;cursor:pointer;padding:5px 9px;font:inherit;background:${en?'transparent':'#f2f2f3'};color:${en?'#f2f2f3':'#1d2d3d'};border-left:1px solid color-mix(in srgb,#f2f2f3 38%,transparent)">DE</button>
+      </span>
+      ${waBtn('sm', '')}
+    </div>
+  </header>`;
+}
+
+function renderBoard() {
+  const board = getBoard();
+  return board.map(row => `
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:11px 18px;border-bottom:1px solid color-mix(in srgb,#f2f2f3 12%,transparent)">
+      <span style="font-family:var(--font-heading);font-weight:600;font-size:17px;letter-spacing:.02em;text-transform:uppercase">${row.lane}</span>
+      <span class="board-status" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:${row.color};align-self:center">${row.status}</span>
+      <span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,#f2f2f3 55%,transparent);grid-column:1/-1">${row.detail}</span>
+      <span style="grid-column:1/-1;height:2px;background:color-mix(in srgb,#f2f2f3 18%,transparent);position:relative;margin-top:4px"><span class="board-bar" style="position:absolute;inset:0 auto 0 0;width:0;background:#94bce3;transition:width 1.2s ease"></span></span>
+    </div>`).join('');
+}
+
+function renderModes() {
+  const durs = ['13s','9s','19s','15s'];
+  const delays = ['0s','1.5s','0.6s','2.2s'];
+  return t().modes.map((m, i) => `
+    <div class="modes-row" style="display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) minmax(120px,220px);align-items:center;gap:12px clamp(16px,3vw,40px)">
+      <span style="font-family:var(--font-heading);font-weight:600;font-size:17px;letter-spacing:.08em;text-transform:uppercase">${m.label}</span>
+      <span class="modes-line" style="position:relative;height:34px;display:block">
+        <span style="position:absolute;left:0;right:0;top:50%;height:1px;background:repeating-linear-gradient(to right,color-mix(in srgb,#f2f2f3 34%,transparent) 0 8px,transparent 8px 18px)"></span>
+        <span style="position:absolute;left:0;top:calc(50% - 4px);width:1px;height:9px;background:color-mix(in srgb,#f2f2f3 50%,transparent)"></span>
+        <span style="position:absolute;right:0;top:calc(50% - 4px);width:1px;height:9px;background:color-mix(in srgb,#f2f2f3 50%,transparent)"></span>
+        <span class="mode-icon-${i}">${ICON_SVG[m.icon]}</span>
+      </span>
+      <span style="font-size:13px;line-height:1.6;color:color-mix(in srgb,#f2f2f3 68%,transparent)">${m.note}</span>
+    </div>`).join('');
+}
+
+function renderHome() {
+  const data = t();
+  return `
+  <main>
+    <section style="position:relative;background:var(--color-accent-900);color:var(--color-bg);overflow:hidden">
+      <div style="position:relative;max-width:1280px;margin:0 auto;width:100%;padding:92px clamp(20px,5vw,64px) 84px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px clamp(32px,5vw,80px);align-items:center" class="hero-grid">
+        <div>
+          <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,#f2f2f3 70%,transparent);margin:0 0 20px;animation:slg-rise 0.8s ease-out both">${data.heroKicker}</p>
+          <h1 style="font-family:var(--font-heading);font-weight:600;font-size:clamp(42px,5.4vw,78px);line-height:1.02;letter-spacing:.01em;text-transform:uppercase;margin:0">
+            <span style="display:block;animation:slg-rise 0.9s ease-out .05s both">${data.heroL1}</span>
+            <span style="display:block;animation:slg-rise 0.9s ease-out .18s both">${data.heroL2}</span>
+          </h1>
+          <div style="height:2px;background:var(--color-bg);width:min(380px,70%);margin:26px 0 0;transform-origin:left;animation:slg-wipe 1s ease-out .4s both"></div>
+          <p style="font-size:18px;line-height:1.62;max-width:48ch;margin:24px 0 0;color:color-mix(in srgb,#f2f2f3 88%,transparent);animation:slg-rise 0.9s ease-out .3s both">${data.heroLead}</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:32px;animation:slg-rise 0.9s ease-out .42s both">
+            ${waBtn('lg', '')}
+            <a href="#contact" data-nav="contact" class="hover-ghost" style="text-decoration:none;font-family:var(--font-heading);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:15px 26px;color:var(--color-bg);border:1px solid color-mix(in srgb,#f2f2f3 45%,transparent)">${data.ctaForm}</a>
+          </div>
+          <p style="margin:14px 0 0;font-size:13px;color:color-mix(in srgb,#f2f2f3 62%,transparent)">${data.ctaNote}</p>
+        </div>
+
+        <div class="hero-board" style="border:1px solid color-mix(in srgb,#f2f2f3 28%,transparent);animation:slg-rise 1s ease-out .25s both">
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid color-mix(in srgb,#f2f2f3 22%,transparent);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,#f2f2f3 72%,transparent)">
+            <span style="width:7px;height:7px;background:#94bce3;border-radius:50%;display:inline-block"></span>
+            <span>${data.boardTitle}</span>
+            <span id="clock" style="margin-left:auto">${getClock()}</span>
+          </div>
+          <div style="padding:10px 0" id="board-rows">${renderBoard()}</div>
+          <p style="margin:0;padding:12px 18px;border-top:1px solid color-mix(in srgb,#f2f2f3 22%,transparent);font-size:12px;line-height:1.6;color:color-mix(in srgb,#f2f2f3 58%,transparent)">${data.boardNote}</p>
+        </div>
+      </div>
+    </section>
+
+    <div style="background:var(--color-accent-900);color:var(--color-bg);border-top:1px solid color-mix(in srgb,#f2f2f3 22%,transparent);overflow:hidden">
+      <div style="display:flex;width:max-content;animation:slg-marquee 40s linear infinite;padding:12px 0">
+        <div style="display:flex;gap:40px;padding-right:40px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;color:color-mix(in srgb,#f2f2f3 78%,transparent)">${data.ticker.map(i=>`<span>${i}</span>`).join('')}</div>
+        <div style="display:flex;gap:40px;padding-right:40px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;color:color-mix(in srgb,#f2f2f3 78%,transparent)" aria-hidden="true">${data.ticker.map(i=>`<span>${i}</span>`).join('')}</div>
+      </div>
+    </div>
+
+    <section style="background:var(--color-accent-900);color:var(--color-bg);border-top:1px solid color-mix(in srgb,#f2f2f3 16%,transparent);overflow:hidden">
+      <div style="max-width:1280px;margin:0 auto;padding:46px clamp(20px,5vw,64px) 52px">
+        <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,#f2f2f3 62%,transparent);margin:0 0 26px">${data.modesKicker}</p>
+        <div style="display:grid;gap:20px">${renderModes()}</div>
+        <p style="margin:26px 0 0;font-size:12px;color:color-mix(in srgb,#f2f2f3 52%,transparent);max-width:84ch">${data.modesNote}</p>
+      </div>
+    </section>
+
+    <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px)">
+
+      <section style="padding:84px 0 0">
+        <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);margin:0 0 14px">${data.netKicker}</p>
+        <hr style="height:1px;border:0;margin:0 0 36px;background:var(--color-divider)"/>
+        <div class="net-grid" style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,5vw,80px);align-items:center">
+          <div>
+            <h2 style="font-family:var(--font-heading);font-weight:600;font-size:clamp(28px,3.2vw,42px);line-height:1.08;text-transform:uppercase;letter-spacing:.02em;margin:0 0 18px">${data.netTitle}</h2>
+            <p style="margin:0 0 14px;color:color-mix(in srgb,var(--color-text) 82%,transparent)">${data.netBody}</p>
+            <p style="margin:0;font-size:14px;color:color-mix(in srgb,var(--color-text) 62%,transparent)">${data.netNote}</p>
+          </div>
+          <div class="blueprint" style="padding:28px 24px" role="img" aria-label="${data.diagramAlt}">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <div style="display:grid;grid-template-columns:minmax(118px,1fr) 44px minmax(108px,.85fr) minmax(180px,1.35fr);align-items:center;gap:0" class="dg-grid">
+              <div style="border:1px solid var(--color-divider);padding:16px 14px;font-family:var(--font-heading);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-align:center">${data.dgBrief}</div>
+              <div style="position:relative;height:2px;background:color-mix(in srgb,var(--color-text) 14%,transparent)"><span class="packet-0"></span></div>
+              <div style="position:relative;background:var(--color-accent-900);color:#f2f2f3;padding:24px 14px;text-align:center;font-family:var(--font-heading);font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;line-height:1.25" class="hub-box">Syed<br>Logistics</div>
+              <div style="display:grid;gap:12px" class="dg-right">
+                ${[{cls:'arrive-0',pkt:1,lbl:data.dgCarriers},{cls:'arrive-1',pkt:2,lbl:data.dgWarehouse},{cls:'arrive-2',pkt:3,lbl:data.dgDistribution},{cls:'arrive-3',pkt:4,lbl:data.dgDocs}].map(d=>`
+                <div style="display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center">
+                  <span style="position:relative;height:2px;background:color-mix(in srgb,var(--color-text) 14%,transparent)"><span class="packet-${d.pkt}"></span></span>
+                  <div style="border:1px solid var(--color-divider);padding:11px 13px;font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase" class="${d.cls}">${d.lbl}</div>
+                </div>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" style="padding:88px 0 0">
+        <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);margin:0 0 14px">${data.svcKicker}</p>
+        <hr style="height:1px;border:0;margin:0 0 32px;background:var(--color-divider)"/>
+        <h2 style="font-family:var(--font-heading);font-weight:600;font-size:clamp(30px,3.6vw,46px);line-height:1.08;text-transform:uppercase;letter-spacing:.02em;margin:0 0 44px;max-width:24ch">${data.svcTitle}</h2>
+        <div style="border-top:1px solid var(--color-divider)">
+          ${data.services.map(s => `
+          <div class="svc-row svc-row-grid" style="display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1.35fr) 190px;gap:0 clamp(20px,3vw,48px);align-items:start;padding:30px 0;border-bottom:1px solid var(--color-divider)">
+            <span style="font-family:var(--font-heading);font-weight:600;font-size:15px;letter-spacing:.14em;color:var(--color-accent-700);padding-top:4px">${s.no}</span>
+            <h3 style="font-family:var(--font-heading);font-weight:600;font-size:24px;line-height:1.16;text-transform:uppercase;letter-spacing:.02em;margin:0">${s.h}</h3>
+            <p class="svc-body" style="font-size:15px;line-height:1.68;margin:0;color:color-mix(in srgb,var(--color-text) 78%,transparent)">${s.p}</p>
+            ${s.link && s.key ? `<a href="#${s.key}" data-nav="${s.key}" class="svc-link" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;text-decoration:none;padding-top:4px;white-space:nowrap">${s.link}</a>` : '<span></span>'}
+          </div>`).join('')}
+        </div>
+      </section>
+
+      <section style="padding:88px 0 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px clamp(32px,5vw,80px);align-items:start" class="how-grid">
+        <div>
+          <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);margin:0 0 14px">${data.howKicker}</p>
+          <hr style="height:1px;border:0;margin:0 0 24px;background:var(--color-divider)"/>
+          <h2 style="font-family:var(--font-heading);font-weight:600;font-size:clamp(28px,3.2vw,40px);line-height:1.1;text-transform:uppercase;letter-spacing:.02em;margin:0">${data.howTitle}</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));border-top:1px solid var(--color-divider)">
+          ${data.steps.map(st => `
+          <div style="padding:22px 20px;border-bottom:1px solid var(--color-divider);border-left:1px solid var(--color-divider)">
+            <span style="font-family:var(--font-heading);font-weight:600;font-size:34px;color:var(--color-accent-700);line-height:1">${st.no}</span>
+            <h4 style="font-family:var(--font-heading);font-weight:600;font-size:20px;text-transform:uppercase;margin:10px 0 6px">${st.h}</h4>
+            <p style="margin:0;font-size:14px;line-height:1.65;color:color-mix(in srgb,var(--color-text) 78%,transparent)">${st.p}</p>
+          </div>`).join('')}
+        </div>
+      </section>
+
+      <section style="padding:88px 0 0">
+        <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);margin:0 0 14px">${data.whoKicker}</p>
+        <hr style="height:1px;border:0;margin:0 0 36px;background:var(--color-divider)"/>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,3vw,46px)">
+          ${data.who.map(w => `
+          <div>
+            <h3 style="font-family:var(--font-heading);font-weight:600;font-size:24px;text-transform:uppercase;letter-spacing:.02em;margin:0 0 10px">${w.h}</h3>
+            <p style="margin:0;color:color-mix(in srgb,var(--color-text) 80%,transparent)">${w.p}</p>
+          </div>`).join('')}
+        </div>
+      </section>
+    </div>
+  </main>`;
+}
+
+function renderDetail(page) {
+  const data = t();
+  const detail = data.details[page];
+  if (!detail) return '';
+  return `
+  <main style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px)">
+    <section style="padding:72px 0 0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(32px,5vw,80px);align-items:end" class="detail-grid">
+      <div>
+        <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);margin:0 0 14px">${detail.kicker}</p>
+        <hr style="height:1px;border:0;margin:0 0 26px;background:var(--color-divider)"/>
+        <h1 style="font-family:var(--font-heading);font-weight:600;font-size:clamp(38px,5vw,68px);line-height:1.04;text-transform:uppercase;letter-spacing:.01em;margin:0">${detail.title}</h1>
+        <p style="font-size:18px;line-height:1.62;max-width:54ch;margin:26px 0 0;color:color-mix(in srgb,var(--color-text) 84%,transparent)">${detail.lead}</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px">
+          ${waBtn('md', '')}
+          <a href="#" data-nav="home" class="btn btn-secondary" style="text-decoration:none;padding:13px 24px">${data.allServices}</a>
+        </div>
+      </div>
+      <div class="blueprint" style="padding:24px">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <p style="margin:0 0 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 65%,transparent)">${data.typical}</p>
+        ${detail.typical.map(item => `<p style="margin:0;padding:9px 0;border-top:1px solid var(--color-divider);font-size:15px">${item}</p>`).join('')}
+      </div>
+    </section>
+
+    <section style="padding:72px 0 0">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,3vw,46px)">
+        ${detail.blocks.map(b => `
+        <div class="blueprint" style="padding:26px">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <h3 style="font-family:var(--font-heading);font-weight:600;font-size:23px;line-height:1.2;text-transform:uppercase;letter-spacing:.02em;margin:0 0 12px">${b.h}</h3>
+          <p style="margin:0;font-size:15px;line-height:1.65;color:color-mix(in srgb,var(--color-text) 78%,transparent)">${b.p}</p>
+        </div>`).join('')}
+      </div>
+      <p style="font-size:13px;line-height:1.7;margin:26px 0 0;color:color-mix(in srgb,var(--color-text) 62%,transparent);max-width:80ch">${data.partnerNote}</p>
+    </section>
+  </main>`;
+}
+
+function renderContact() {
+  const data = t();
+  return `
+  <main style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px)">
+    <section style="padding:72px 0 0;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:44px clamp(32px,5vw,80px);align-items:start" class="contact-grid">
+      <div>
+        <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);margin:0 0 14px">${data.contactKicker}</p>
+        <hr style="height:1px;border:0;margin:0 0 26px;background:var(--color-divider)"/>
+        <h1 style="font-family:var(--font-heading);font-weight:600;font-size:clamp(38px,5vw,66px);line-height:1.04;text-transform:uppercase;letter-spacing:.01em;margin:0">${data.contactTitle}</h1>
+        <p style="font-size:18px;line-height:1.62;max-width:50ch;margin:24px 0 0;color:color-mix(in srgb,var(--color-text) 84%,transparent)">${data.contactLead}</p>
+        <a href="${waHref()}" target="_blank" rel="noopener" class="ring-btn hover-wa" style="display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--font-heading);font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase;padding:16px 30px;margin-top:26px;background:#25d366;color:#06301a;border:1px solid #25d366">
+          ${WA_ICON_LG}${data.ctaWaLong}
+        </a>
+        <div style="margin-top:34px;border-top:1px solid var(--color-divider)">
+          ${data.contactRows.map(c => `
+          <p style="margin:0;padding:16px 0;border-bottom:1px solid var(--color-divider);font-size:15px;line-height:1.7">
+            <span style="display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 60%,transparent);margin-bottom:5px">${c.label}</span>${c.value}
+          </p>`).join('')}
+          <p style="margin:12px 0 0;font-size:12px;color:color-mix(in srgb,var(--color-text) 55%,transparent)">${data.placeholderNote}</p>
+        </div>
+      </div>
+      <div class="blueprint" style="padding:28px">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        ${state.sent ? `
+        <div style="padding:40px 0">
+          <h3 style="font-family:var(--font-heading);font-weight:600;font-size:26px;text-transform:uppercase;letter-spacing:.02em;margin:0 0 10px">${data.sentTitle}</h3>
+          <p style="margin:0 0 20px;color:color-mix(in srgb,var(--color-text) 78%,transparent)">${data.sentBody}</p>
+          <button type="button" id="btn-reset" class="btn btn-secondary" style="padding:10px 20px">${data.sendAnother}</button>
+        </div>` : `
+        <div style="display:grid;gap:16px">
+          <p style="margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 60%,transparent)">${data.formTitle}</p>
+          <div class="field">
+            <label for="slg-company">${data.fCompany}</label>
+            <input class="input" id="slg-company" type="text" placeholder="${data.fCompanyPh}"/>
+          </div>
+          <div class="field">
+            <label for="slg-email">${data.fEmail}</label>
+            <input class="input" id="slg-email" type="email" placeholder="you@company.com"/>
+          </div>
+          <div class="field">
+            <label for="slg-service">${data.fService}</label>
+            <select class="input" id="slg-service">${data.fServiceOpts.map(o=>`<option>${o}</option>`).join('')}</select>
+          </div>
+          <div class="field">
+            <label for="slg-detail">${data.fDetail}</label>
+            <textarea class="input" id="slg-detail" placeholder="${data.fDetailPh}"></textarea>
+          </div>
+          <button type="button" id="btn-send" class="btn btn-primary" style="padding:12px 24px;justify-self:start">${data.fSend}</button>
+          <p style="margin:0;font-size:12px;color:color-mix(in srgb,var(--color-text) 58%,transparent)">${data.formNote}</p>
+        </div>`}
+      </div>
+    </section>
+  </main>`;
+}
+
+function renderCloseCTA() {
+  const data = t();
+  return `
+  <section style="background:var(--color-accent-900);color:var(--color-bg);margin-top:96px">
+    <div style="max-width:1280px;margin:0 auto;padding:60px clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px clamp(32px,5vw,80px);align-items:center">
+      <div>
+        <h2 style="font-family:var(--font-heading);font-weight:600;font-size:clamp(28px,3.2vw,42px);line-height:1.08;text-transform:uppercase;letter-spacing:.02em;margin:0 0 12px">${data.closeTitle}</h2>
+        <p style="margin:0;color:color-mix(in srgb,#f2f2f3 82%,transparent);max-width:46ch">${data.closeBody}</p>
+      </div>
+      <div style="justify-self:start">${waBtn('lg', '')}</div>
+    </div>
+  </section>`;
+}
+
+function renderFooter() {
+  const data = t();
+  return `
+  <footer style="background:var(--color-accent-900);color:color-mix(in srgb,#f2f2f3 70%,transparent);border-top:1px solid color-mix(in srgb,#f2f2f3 20%,transparent)">
+    <div style="max-width:1280px;margin:0 auto;padding:44px clamp(20px,5vw,64px) 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:32px clamp(28px,4vw,64px);font-size:14px;line-height:1.75">
+      <div>
+        <div style="display:flex;align-items:center;gap:11px;margin:0 0 12px">${LOGO_SM}
+          <span style="font-family:var(--font-heading);font-weight:600;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-bg)">Syed Logistics</span>
+        </div>
+        <p style="margin:0">${data.footerAbout}</p>
+      </div>
+      <div>
+        <p style="margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,#f2f2f3 55%,transparent)">${data.footerOffice}</p>
+        <p style="margin:0">[Street and number]<br>[Postcode] [City]<br>${data.germany}</p>
+      </div>
+      <div>
+        <p style="margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,#f2f2f3 55%,transparent)">${data.footerContact}</p>
+        <p style="margin:0">+49 [phone]<br><a href="${waHref()}" target="_blank" rel="noopener" class="wa-green">WhatsApp: +49 [number]</a><br>[office@syedlogistics.de]<br>${data.hoursShort}</p>
+      </div>
+      <div>
+        <p style="margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,#f2f2f3 55%,transparent)">${data.svcKicker}</p>
+        <p style="margin:0;display:flex;flex-direction:column;gap:4px">
+          <a href="#freight" data-nav="freight" class="footer-a">${data.navFreight}</a>
+          <a href="#3pl" data-nav="3pl" class="footer-a">${data.nav3pl}</a>
+          <a href="#trade" data-nav="trade" class="footer-a">${data.navTrade}</a>
+          <a href="#contact" data-nav="contact" class="footer-a">${data.ctaForm}</a>
+        </p>
+      </div>
+    </div>
+    <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px) 28px">
+      <div style="border-top:1px solid color-mix(in srgb,#f2f2f3 16%,transparent);padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 32px;font-size:12px">
+        <span>© Syed Logistics, Germany</span>
+        <span>[Handelsregister / HRB] · [USt-IdNr.]</span>
+        <span style="margin-left:auto">${data.footerLegal}</span>
+      </div>
+    </div>
+  </footer>`;
+}
+
+function render() {
+  const page = state.page;
+  let mainContent = '';
+  if (page === 'home') mainContent = renderHome();
+  else if (page === 'contact') mainContent = renderContact();
+  else if (page === 'freight' || page === '3pl' || page === 'trade') mainContent = renderDetail(page);
+
+  const html = `
+  <div style="background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);font-size:15px;line-height:1.6;min-height:100vh;overflow-x:hidden">
+    ${renderHeader()}
+    ${mainContent}
+    ${renderCloseCTA()}
+    ${renderFooter()}
+  </div>`;
+
+  document.getElementById('app').innerHTML = html;
+  attachEvents();
+}
+
+function attachEvents() {
+  // Navigation links
+  document.querySelectorAll('[data-nav]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      nav(el.getAttribute('data-nav'));
+    });
+  });
+
+  // Language buttons
+  const btnEn = document.getElementById('btn-en');
+  const btnDe = document.getElementById('btn-de');
+  if (btnEn) btnEn.addEventListener('click', () => { state.lang = 'en'; render(); });
+  if (btnDe) btnDe.addEventListener('click', () => { state.lang = 'de'; render(); });
+
+  // Form send
+  const btnSend = document.getElementById('btn-send');
+  if (btnSend) btnSend.addEventListener('click', () => { state.sent = true; render(); });
+
+  // Form reset
+  const btnReset = document.getElementById('btn-reset');
+  if (btnReset) btnReset.addEventListener('click', () => { state.sent = false; render(); });
+}
+
+// Tick timer — update clock and board bars in-place so CSS transitions fire
+setInterval(() => {
+  state.tick++;
+  const clockEl = document.getElementById('clock');
+  if (clockEl) clockEl.textContent = getClock();
+
+  const board = getBoard();
+  const bars = document.querySelectorAll('.board-bar');
+  const statuses = document.querySelectorAll('.board-status');
+  bars.forEach((el, i) => { if (board[i]) el.style.width = board[i].progress; });
+  statuses.forEach((el, i) => {
+    if (board[i]) { el.textContent = board[i].status; el.style.color = board[i].color; }
+  });
+}, 3200);
+
+// Trigger initial bar animation after first paint
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  const board = getBoard();
+  document.querySelectorAll('.board-bar').forEach((el, i) => {
+    if (board[i]) el.style.width = board[i].progress;
+  });
+}));
+
+// Initial render
+render();
+</script>
+</body>
+</html>
