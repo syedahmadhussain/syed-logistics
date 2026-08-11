@@ -165,23 +165,63 @@ select.input { appearance: none; -webkit-appearance: none; background-image: url
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* Tablet */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr !important; }
   .net-grid { grid-template-columns: 1fr !important; }
   .detail-grid { grid-template-columns: 1fr !important; }
   .contact-grid { grid-template-columns: 1fr !important; }
-  .svc-row-grid { grid-template-columns: 60px 1fr !important; }
+  .svc-row-grid { grid-template-columns: 52px minmax(0,1fr) !important; }
   .svc-row-grid .svc-link { display: none; }
   .svc-row-grid .svc-body { grid-column: 2 / -1; }
   .dg-grid { grid-template-columns: 1fr 32px 1fr !important; }
   .dg-right { display: none; }
   .how-grid { grid-template-columns: 1fr !important; }
+  .sec-pad { padding-top: 56px !important; }
 }
 
+/* Mobile */
 @media (max-width: 640px) {
   .modes-row { grid-template-columns: 1fr !important; }
   .modes-row .modes-line { display: none; }
   .hero-board { display: none; }
+
+  /* Header: hide desktop nav, show hamburger */
+  .nav-desktop { display: none !important; }
+  .hamburger { display: flex !important; }
+
+  /* Hero */
+  .hero-section { padding: 52px 20px 48px !important; }
+  .hero-h1 { font-size: clamp(34px, 9vw, 52px) !important; }
+  .hero-divider { width: 60% !important; }
+  .hero-lead { font-size: 16px !important; }
+  .hero-ctas { flex-direction: column !important; }
+  .hero-ctas a, .hero-ctas button { width: 100% !important; justify-content: center !important; }
+
+  /* Sections padding */
+  .sec-pad { padding-top: 48px !important; }
+  .modes-sec { padding: 36px 20px 40px !important; }
+
+  /* Service rows */
+  .svc-row-grid { padding: 20px 0 !important; }
+  .svc-row-grid h3 { font-size: 18px !important; }
+
+  /* Steps grid */
+  .steps-grid { grid-template-columns: 1fr 1fr !important; }
+
+  /* Detail / contact main padding */
+  .detail-main { padding-top: 48px !important; }
+  .contact-main { padding-top: 48px !important; }
+
+  /* Close CTA */
+  .close-cta { margin-top: 56px !important; }
+  .close-cta a { width: 100% !important; justify-content: center !important; }
+
+  /* Footer */
+  .footer-bottom { flex-direction: column !important; gap: 6px !important; }
+  .footer-bottom span:last-child { margin-left: 0 !important; }
+
+  /* Mobile nav panel — shown via JS toggle only */
 }
 </style>
 </head>
@@ -472,24 +512,45 @@ function waBtn(size, extra) {
 
 function renderHeader() {
   const en = state.lang === 'en';
+  const langToggle = `<span style="display:flex;align-items:center;border:1px solid color-mix(in srgb,#f2f2f3 38%,transparent);font-family:var(--font-heading);font-weight:600;font-size:11px;letter-spacing:.12em">
+    <button type="button" id="btn-en" style="border:0;cursor:pointer;padding:5px 9px;font:inherit;background:${en?'#f2f2f3':'transparent'};color:${en?'#1d2d3d':'#f2f2f3'}">EN</button>
+    <button type="button" id="btn-de" style="border:0;cursor:pointer;padding:5px 9px;font:inherit;background:${en?'transparent':'#f2f2f3'};color:${en?'#f2f2f3':'#1d2d3d'};border-left:1px solid color-mix(in srgb,#f2f2f3 38%,transparent)">DE</button>
+  </span>`;
   return `
   <header style="background:var(--color-accent-900);color:var(--color-bg);position:sticky;top:0;z-index:20">
-    <div style="max-width:1280px;margin:0 auto;padding:14px clamp(20px,5vw,64px);display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap">
+    <div style="max-width:1280px;margin:0 auto;padding:12px clamp(16px,4vw,64px);display:flex;align-items:center;gap:16px">
       <a href="#" data-nav="home" style="text-decoration:none;color:inherit;margin-right:auto;display:flex;align-items:center;gap:10px">
         <svg viewBox="0 0 48 48" style="width:32px;height:32px;flex:none" fill="none" role="img" aria-label="Syed Logistics"><path d="M38 8 H18 a8 8 0 0 0 0 16 h12 a8 8 0 0 1 0 16 H8" stroke="#94bce3" stroke-width="4.5"/><rect x="34" y="4" width="8" height="8" fill="#f2f2f3"/><rect x="4" y="36" width="8" height="8" fill="#f2f2f3"/></svg>
         <span style="line-height:1.1">
           <span style="display:block;font-family:var(--font-heading);font-weight:600;font-size:18px;letter-spacing:.1em;text-transform:uppercase">Syed Logistics</span>
-          <span style="display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb,#f2f2f3 62%,transparent);margin-top:3px">${t().brandTag}</span>
+          <span style="display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb,#f2f2f3 62%,transparent);margin-top:3px;white-space:nowrap">${t().brandTag}</span>
         </span>
       </a>
-      <a href="#freight" data-nav="freight" class="nav-a" style="color:inherit;text-decoration:none;font-size:13px;white-space:nowrap">${t().navFreight}</a>
-      <a href="#3pl" data-nav="3pl" class="nav-a" style="color:inherit;text-decoration:none;font-size:13px;white-space:nowrap">${t().nav3pl}</a>
-      <a href="#trade" data-nav="trade" class="nav-a" style="color:inherit;text-decoration:none;font-size:13px;white-space:nowrap">${t().navTrade}</a>
-      <span style="display:flex;align-items:center;border:1px solid color-mix(in srgb,#f2f2f3 38%,transparent);font-family:var(--font-heading);font-weight:600;font-size:11px;letter-spacing:.12em">
-        <button type="button" id="btn-en" style="border:0;cursor:pointer;padding:5px 9px;font:inherit;background:${en?'#f2f2f3':'transparent'};color:${en?'#1d2d3d':'#f2f2f3'}">EN</button>
-        <button type="button" id="btn-de" style="border:0;cursor:pointer;padding:5px 9px;font:inherit;background:${en?'transparent':'#f2f2f3'};color:${en?'#f2f2f3':'#1d2d3d'};border-left:1px solid color-mix(in srgb,#f2f2f3 38%,transparent)">DE</button>
-      </span>
-      ${waBtn('sm', '')}
+      <!-- Desktop nav -->
+      <div class="nav-desktop" style="display:flex;align-items:center;gap:20px">
+        <a href="#freight" data-nav="freight" class="nav-a" style="color:inherit;text-decoration:none;font-size:13px;white-space:nowrap">${t().navFreight}</a>
+        <a href="#3pl" data-nav="3pl" class="nav-a" style="color:inherit;text-decoration:none;font-size:13px;white-space:nowrap">${t().nav3pl}</a>
+        <a href="#trade" data-nav="trade" class="nav-a" style="color:inherit;text-decoration:none;font-size:13px;white-space:nowrap">${t().navTrade}</a>
+        ${langToggle}
+        ${waBtn('sm', '')}
+      </div>
+      <!-- Mobile: lang + hamburger -->
+      <div class="hamburger" style="display:none;align-items:center;gap:10px">
+        ${langToggle}
+        <button id="btn-menu" type="button" aria-label="Menu" style="border:0;background:transparent;cursor:pointer;padding:4px;color:#f2f2f3;display:flex;flex-direction:column;gap:5px">
+          <span style="display:block;width:22px;height:2px;background:currentColor"></span>
+          <span style="display:block;width:22px;height:2px;background:currentColor"></span>
+          <span style="display:block;width:22px;height:2px;background:currentColor"></span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile nav drawer -->
+    <div class="mobile-nav" id="mobile-nav" style="display:none;flex-direction:column;border-top:1px solid color-mix(in srgb,#f2f2f3 16%,transparent);padding:8px 0">
+      <a href="#freight" data-nav="freight" style="color:#f2f2f3;text-decoration:none;font-size:15px;padding:13px clamp(16px,4vw,64px);border-bottom:1px solid color-mix(in srgb,#f2f2f3 10%,transparent)">${t().navFreight}</a>
+      <a href="#3pl" data-nav="3pl" style="color:#f2f2f3;text-decoration:none;font-size:15px;padding:13px clamp(16px,4vw,64px);border-bottom:1px solid color-mix(in srgb,#f2f2f3 10%,transparent)">${t().nav3pl}</a>
+      <a href="#trade" data-nav="trade" style="color:#f2f2f3;text-decoration:none;font-size:15px;padding:13px clamp(16px,4vw,64px);border-bottom:1px solid color-mix(in srgb,#f2f2f3 10%,transparent)">${t().navTrade}</a>
+      <a href="#contact" data-nav="contact" style="color:#f2f2f3;text-decoration:none;font-size:15px;padding:13px clamp(16px,4vw,64px);border-bottom:1px solid color-mix(in srgb,#f2f2f3 10%,transparent)">${t().ctaForm}</a>
+      <div style="padding:14px clamp(16px,4vw,64px)">${waBtn('lg', 'width:100%;justify-content:center;')}</div>
     </div>
   </header>`;
 }
@@ -526,18 +587,18 @@ function renderHome() {
   return `
   <main>
     <section style="position:relative;background:var(--color-accent-900);color:var(--color-bg);overflow:hidden">
-      <div style="position:relative;max-width:1280px;margin:0 auto;width:100%;padding:92px clamp(20px,5vw,64px) 84px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px clamp(32px,5vw,80px);align-items:center" class="hero-grid">
+      <div style="position:relative;max-width:1280px;margin:0 auto;width:100%;padding:92px clamp(20px,5vw,64px) 84px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px clamp(32px,5vw,80px);align-items:center" class="hero-grid hero-section">
         <div>
           <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,#f2f2f3 70%,transparent);margin:0 0 20px;animation:slg-rise 0.8s ease-out both">${data.heroKicker}</p>
-          <h1 style="font-family:var(--font-heading);font-weight:600;font-size:clamp(42px,5.4vw,78px);line-height:1.02;letter-spacing:.01em;text-transform:uppercase;margin:0">
+          <h1 class="hero-h1" style="font-family:var(--font-heading);font-weight:600;font-size:clamp(42px,5.4vw,78px);line-height:1.02;letter-spacing:.01em;text-transform:uppercase;margin:0">
             <span style="display:block;animation:slg-rise 0.9s ease-out .05s both">${data.heroL1}</span>
             <span style="display:block;animation:slg-rise 0.9s ease-out .18s both">${data.heroL2}</span>
           </h1>
-          <div style="height:2px;background:var(--color-bg);width:min(380px,70%);margin:26px 0 0;transform-origin:left;animation:slg-wipe 1s ease-out .4s both"></div>
-          <p style="font-size:18px;line-height:1.62;max-width:48ch;margin:24px 0 0;color:color-mix(in srgb,#f2f2f3 88%,transparent);animation:slg-rise 0.9s ease-out .3s both">${data.heroLead}</p>
-          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:32px;animation:slg-rise 0.9s ease-out .42s both">
+          <div class="hero-divider" style="height:2px;background:var(--color-bg);width:min(380px,70%);margin:26px 0 0;transform-origin:left;animation:slg-wipe 1s ease-out .4s both"></div>
+          <p class="hero-lead" style="font-size:18px;line-height:1.62;max-width:48ch;margin:24px 0 0;color:color-mix(in srgb,#f2f2f3 88%,transparent);animation:slg-rise 0.9s ease-out .3s both">${data.heroLead}</p>
+          <div class="hero-ctas" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:32px;animation:slg-rise 0.9s ease-out .42s both">
             ${waBtn('lg', '')}
-            <a href="#contact" data-nav="contact" class="hover-ghost" style="text-decoration:none;font-family:var(--font-heading);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:15px 26px;color:var(--color-bg);border:1px solid color-mix(in srgb,#f2f2f3 45%,transparent)">${data.ctaForm}</a>
+            <a href="#contact" data-nav="contact" class="hover-ghost" style="text-decoration:none;font-family:var(--font-heading);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:12px 22px;color:var(--color-bg);border:1px solid color-mix(in srgb,#f2f2f3 45%,transparent)">${data.ctaForm}</a>
           </div>
           <p style="margin:14px 0 0;font-size:13px;color:color-mix(in srgb,#f2f2f3 62%,transparent)">${data.ctaNote}</p>
         </div>
@@ -571,7 +632,7 @@ function renderHome() {
 
     <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px)">
 
-      <section style="padding:84px 0 0">
+      <section class="sec-pad" style="padding:84px 0 0">
         <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);margin:0 0 14px">${data.netKicker}</p>
         <hr style="height:1px;border:0;margin:0 0 36px;background:var(--color-divider)"/>
         <div class="net-grid" style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,5vw,80px);align-items:center">
@@ -598,7 +659,7 @@ function renderHome() {
         </div>
       </section>
 
-      <section id="services" style="padding:88px 0 0">
+      <section id="services" class="sec-pad" style="padding:88px 0 0">
         <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);margin:0 0 14px">${data.svcKicker}</p>
         <hr style="height:1px;border:0;margin:0 0 32px;background:var(--color-divider)"/>
         <h2 style="font-family:var(--font-heading);font-weight:600;font-size:clamp(30px,3.6vw,46px);line-height:1.08;text-transform:uppercase;letter-spacing:.02em;margin:0 0 44px;max-width:24ch">${data.svcTitle}</h2>
@@ -613,13 +674,13 @@ function renderHome() {
         </div>
       </section>
 
-      <section style="padding:88px 0 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px clamp(32px,5vw,80px);align-items:start" class="how-grid">
+      <section style="padding:88px 0 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px clamp(32px,5vw,80px);align-items:start" class="sec-pad how-grid">
         <div>
           <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);margin:0 0 14px">${data.howKicker}</p>
           <hr style="height:1px;border:0;margin:0 0 24px;background:var(--color-divider)"/>
           <h2 style="font-family:var(--font-heading);font-weight:600;font-size:clamp(28px,3.2vw,40px);line-height:1.1;text-transform:uppercase;letter-spacing:.02em;margin:0">${data.howTitle}</h2>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));border-top:1px solid var(--color-divider)">
+        <div class="steps-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));border-top:1px solid var(--color-divider)">
           ${data.steps.map(st => `
           <div style="padding:22px 20px;border-bottom:1px solid var(--color-divider);border-left:1px solid var(--color-divider)">
             <span style="font-family:var(--font-heading);font-weight:600;font-size:34px;color:var(--color-accent-700);line-height:1">${st.no}</span>
@@ -629,7 +690,7 @@ function renderHome() {
         </div>
       </section>
 
-      <section style="padding:88px 0 0">
+      <section class="sec-pad" style="padding:88px 0 0">
         <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);margin:0 0 14px">${data.whoKicker}</p>
         <hr style="height:1px;border:0;margin:0 0 36px;background:var(--color-divider)"/>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,3vw,46px)">
@@ -740,7 +801,7 @@ function renderContact() {
 function renderCloseCTA() {
   const data = t();
   return `
-  <section style="background:var(--color-accent-900);color:var(--color-bg);margin-top:96px">
+  <section class="close-cta" style="background:var(--color-accent-900);color:var(--color-bg);margin-top:96px">
     <div style="max-width:1280px;margin:0 auto;padding:60px clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px clamp(32px,5vw,80px);align-items:center">
       <div>
         <h2 style="font-family:var(--font-heading);font-weight:600;font-size:clamp(28px,3.2vw,42px);line-height:1.08;text-transform:uppercase;letter-spacing:.02em;margin:0 0 12px">${data.closeTitle}</h2>
@@ -781,7 +842,7 @@ function renderFooter() {
       </div>
     </div>
     <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px) 28px">
-      <div style="border-top:1px solid color-mix(in srgb,#f2f2f3 16%,transparent);padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 32px;font-size:12px">
+      <div class="footer-bottom" style="border-top:1px solid color-mix(in srgb,#f2f2f3 16%,transparent);padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 32px;font-size:12px">
         <span>© Syed Logistics, Germany</span>
         <span>[Handelsregister / HRB] · [USt-IdNr.]</span>
         <span style="margin-left:auto">${data.footerLegal}</span>
@@ -831,6 +892,16 @@ function attachEvents() {
   // Form reset
   const btnReset = document.getElementById('btn-reset');
   if (btnReset) btnReset.addEventListener('click', () => { state.sent = false; render(); });
+
+  // Hamburger menu
+  const btnMenu = document.getElementById('btn-menu');
+  const mobileNav = document.getElementById('mobile-nav');
+  if (btnMenu && mobileNav) {
+    btnMenu.addEventListener('click', () => {
+      const open = mobileNav.style.display === 'flex';
+      mobileNav.style.display = open ? 'none' : 'flex';
+    });
+  }
 }
 
 // Tick timer — update clock and board bars in-place so CSS transitions fire
