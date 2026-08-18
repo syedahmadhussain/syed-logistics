@@ -283,9 +283,9 @@ const EN = {
   footerOffice: "Office", footerContact: "Contact", germany: "Germany", hoursShort: "Mon–Fri, 08:00–18:00 CET",
   footerLegal: "Services provided through our network of logistics partners",
   contactRows: [
-    { label: "Office address", value: "Syed Logistics, [Street and number], [Postcode] [City], Germany" },
-    { label: "WhatsApp", value: "+49 [WhatsApp number] — send route, volume and dates for a fast reply" },
-    { label: "Telephone", value: "+49 [phone number]" },
+    { label: "Office address", value: "Syed Logistics, Berlin, Germany" },
+    { label: "WhatsApp", value: "+49 155 1008 4950 — send route, volume and dates for a fast reply" },
+    { label: "Telephone", value: "+49 155 1008 4950" },
     { label: "Email", value: "[office@syedlogistics.de]" },
     { label: "Office hours", value: "Monday to Friday, 08:00–18:00 CET. Cover arranged for live movements." },
     { label: "Company details", value: "[Handelsregister / HRB number] · [VAT ID / USt-IdNr.]" }
@@ -395,9 +395,9 @@ const DE = {
   footerOffice: "Büro", footerContact: "Kontakt", germany: "Deutschland", hoursShort: "Mo–Fr, 08:00–18:00 MEZ",
   footerLegal: "Leistungen erbracht über unser Netzwerk aus Logistikpartnern",
   contactRows: [
-    { label: "Anschrift", value: "Syed Logistics, [Straße und Hausnummer], [PLZ] [Ort], Deutschland" },
-    { label: "WhatsApp", value: "+49 [WhatsApp-Nummer] — Strecke, Volumen und Termine senden, wir antworten schnell" },
-    { label: "Telefon", value: "+49 [Telefonnummer]" },
+    { label: "Anschrift", value: "Syed Logistics, Berlin, Deutschland" },
+    { label: "WhatsApp", value: "+49 155 1008 4950 — Strecke, Volumen und Termine senden, wir antworten schnell" },
+    { label: "Telefon", value: "+49 155 1008 4950" },
     { label: "E-Mail", value: "[office@syedlogistics.de]" },
     { label: "Bürozeiten", value: "Montag bis Freitag, 08:00–18:00 MEZ. Für laufende Transporte ist Erreichbarkeit organisiert." },
     { label: "Unternehmensangaben", value: "[Handelsregister / HRB-Nummer] · [USt-IdNr.]" }
@@ -453,7 +453,7 @@ const DE = {
   waMessage: "Hallo Syed Logistics, ich möchte ein Angebot. Strecke: / Volumen: / Frequenz:"
 };
 
-const WA_NUMBER = "49000000000";
+const WA_NUMBER = "4915510084950";
 const ICON_SVG = {
   truck: `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#94bce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin-top:2px"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>`,
   plane: `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#94bce3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin-top:2px"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
@@ -825,11 +825,11 @@ function renderFooter() {
       </div>
       <div>
         <p style="margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,#f2f2f3 55%,transparent)">${data.footerOffice}</p>
-        <p style="margin:0">[Street and number]<br>[Postcode] [City]<br>${data.germany}</p>
+        <p style="margin:0">Berlin<br>${data.germany}</p>
       </div>
       <div>
         <p style="margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,#f2f2f3 55%,transparent)">${data.footerContact}</p>
-        <p style="margin:0">+49 [phone]<br><a href="${waHref()}" target="_blank" rel="noopener" class="wa-green">WhatsApp: +49 [number]</a><br>[office@syedlogistics.de]<br>${data.hoursShort}</p>
+        <p style="margin:0">+49 155 1008 4950<br><a href="${waHref()}" target="_blank" rel="noopener" class="wa-green">WhatsApp: +49 155 1008 4950</a><br>${data.hoursShort}</p>
       </div>
       <div>
         <p style="margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,#f2f2f3 55%,transparent)">${data.svcKicker}</p>
